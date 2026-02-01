@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  typescript-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: typescript-practice
+    volumes:
+      # ソースコードをマウントしてホットリロードを有効化
+      - .:/app
+      # node_modulesは除外（コンテナ内のものを使用）
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    stdin_open: true
+    tty: true
